@@ -791,7 +791,14 @@ end
 
 -- upper() that also handles UTF-8 umlauts and accents (à..þ -> À..Þ, not ÷; ß stays)
 local function upLatin(c) local b = c:byte(2); if b ~= 183 then return "\195" .. string.char(b - 32) end end
-function UI.Upper(s) return (s:upper():gsub("\195[\160-\190]", upLatin)) end
+local cyrillicUpper = { ["ё"] = "Ё" }
+for i = 176, 191 do cyrillicUpper[string.char(208, i)] = string.char(208, i - 32) end
+for i = 128, 143 do cyrillicUpper[string.char(209, i)] = string.char(208, i + 32) end
+function UI.Upper(s)
+  -- Uppercase ASCII separately so a Windows locale cannot modify UTF-8 bytes.
+  s = s:gsub("[a-z]", string.upper):gsub("\195[\160-\190]", upLatin)
+  return (s:gsub("[\208\209][\128-\191]", cyrillicUpper))
+end
 
 -- "Small caps": first letter of every word larger, the rest in capitals.
 function UI.SmallCaps(parent, text, big, small, color, template)

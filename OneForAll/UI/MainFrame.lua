@@ -730,7 +730,7 @@ local function buildUI()
     name:SetText(UI.DISPLAY_NAME); name:SetTextColor(FLT.TextC(1, 0.93, 0.80))
     local sub = FLT.NewFS(frame, nil, "OVERLAY", "GameFontNormalSmall"); sub:SetPoint("TOPLEFT", name, "BOTTOMLEFT", 1, -4)
     do local font, _, flags = sub:GetFont(); if font then sub:SetFont(font, 10, flags) end end
-    sub:SetText("FOREVER COMPANION"); sub:SetTextColor(FLT.TextC(0.90, 0.68, 0.30))
+    sub:SetText(FLT.L["FOREVER COMPANION"]); sub:SetTextColor(FLT.TextC(0.90, 0.68, 0.30))
     local credit = FLT.NewFS(frame, nil, "OVERLAY", "GameFontDisableSmall"); credit:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 22, 4)
     credit:SetText(L["made by Smoergi"])
     -- the addon version at the bottom right, left of the resize grip (user 05.11.)

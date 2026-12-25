@@ -23,7 +23,7 @@ FLT.LOCALES = FLT.LOCALES or {} -- [code] = function returning the table, put th
 -- the languages OneForAll speaks, in the order of the drop-down, each in its own language
 FLT.LANGUAGES = { { key = "enUS", label = "English" }, { key = "deDE", label = "Deutsch" },
   { key = "frFR", label = "Français" }, { key = "esES", label = "Español" },
-  { key = "ptBR", label = "Português (Brasil)" } } -- frFR / esES: beta37; ptBR: 6.2.8, translation by ValadaresX (GitHub PR #71)
+  { key = "ruRU", label = "Русский" }, { key = "ptBR", label = "Português (Brasil)" } } -- frFR / esES: beta37; ptBR: 6.2.8, translation by ValadaresX (GitHub PR #71)
 
 -- the client's language as one of ours: a Mexican Spanish client uses esES, a British English one enUS
 local CLIENT_ALIAS = { esMX = "esES", enGB = "enUS" }
@@ -35,6 +35,7 @@ end
 -- the chosen language ("enUS" when none or not known); beta1/2 saved "game" / "english"
 function FLT.Language()
   local v = type(OneForAllDB) == "table" and OneForAllDB.language
+  if not v and FLT.ClientLocale() == "ruRU" then return "ruRU" end
   if v == "game" then v = FLT.ClientLocale() end
   for _, l in ipairs(FLT.LANGUAGES) do if l.key == v then return v end end
   return "enUS"
