@@ -11,3 +11,5 @@ ForeverRecipes trainer data and Russian client database tooltips. The 67 flight
 master names were matched by NPC ID to QuestieDB Forever 1.1.15. Credits to
 Logonz, Muehe, TheCrux (BreakBB), Drejjmit, Dyaxler, Cheeq, TechnoHunter,
 Yttrium and the other Questie contributors. See the project's LICENSE.
+
+Hunter pet names for OneForAll 6.21.0 were matched by NPC ID to [QuestieDB Forever 1.1.17 and its Russian client traces](https://github.com/Questie/QuestieDB/tree/f310acfb7b5ab4b07231596264d84e75794ecbc8/l10n/Forever). Fourteen additional names follow Russian Wowhead Forever NPC tooltips. Five editorial translations cover Eastgrotto Dweller and the Ravasaur Hunter, Juvenile, Stalker and Trapper.
