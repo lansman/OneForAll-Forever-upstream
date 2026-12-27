@@ -1093,9 +1093,18 @@ function UI.CreateRecipeBrowser(parent)
     local box, by -- the Details box and the y inside it
 
     local function line(label, text)
-      local h = dtext("GameFontNormalSmall", nil, box); h:SetPoint("TOPLEFT", 12, by); h:SetText(label); h:SetTextColor(FLT.TextC(unpack(GOLD)))
-      local b = dtext("GameFontHighlightSmall", textW, box); b:SetPoint("TOPLEFT", 104, by); b:SetText(text)
-      by = by - math.max(18, (b:GetStringHeight() or 14) + 6)
+      local labelX, valueX, gap = 12, 104, 8
+      local h = dtext("GameFontNormalSmall", valueX - labelX - gap, box)
+      h:SetPoint("TOPLEFT", labelX, by)
+      h:SetWordWrap(true)
+      h:SetNonSpaceWrap(true)
+      h:SetText(label)
+      h:SetTextColor(FLT.TextC(unpack(GOLD)))
+      local b = dtext("GameFontHighlightSmall", textW, box)
+      b:SetPoint("TOPLEFT", valueX, by)
+      b:SetWordWrap(true)
+      b:SetText(text)
+      by = by - math.max(18, math.max(h:GetStringHeight() or 14, b:GetStringHeight() or 14) + 6)
       return h
     end
     local function c(col, v) local k = DIFF[col]; return string.format("|cff%02x%02x%02x%s|r", math.floor(k[1] * 255), math.floor(k[2] * 255), math.floor(k[3] * 255), tostring(v)) end
